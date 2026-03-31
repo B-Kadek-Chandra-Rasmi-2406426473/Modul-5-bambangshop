@@ -58,12 +58,12 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [x] Commit: `Implement delete function in Subscriber repository.`
     -   [x] Write answers of your learning module's "Reflection Publisher-1" questions in this README.
 -   **STAGE 2: Implement services and controllers**
-    -   [ ] Commit: `Create Notification service struct skeleton.`
-    -   [ ] Commit: `Implement subscribe function in Notification service.`
-    -   [ ] Commit: `Implement subscribe function in Notification controller.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification service.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification controller.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
+    -   [x] Commit: `Create Notification service struct skeleton.`
+    -   [x] Commit: `Implement subscribe function in Notification service.`
+    -   [x] Commit: `Implement subscribe function in Notification controller.`
+    -   [x] Commit: `Implement unsubscribe function in Notification service.`
+    -   [x] Commit: `Implement unsubscribe function in Notification controller.`
+    -   [x] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
 -   **STAGE 3: Implement notification mechanism**
     -   [ ] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
     -   [ ] Commit: `Implement notify function in Notification service to notify each Subscriber.`
@@ -87,6 +87,15 @@ Karena atribut `url` bertindak sebagai identifier yang unik, penggunaan DashMap 
 Kita tetap membutuhkan DashMap (atau struktur data yang sinkron). Pola Singleton fungsinya hanya untuk memastikan bahwa instance database dibuat tepat satu kali. Namun, Singleton tidak otomatis membuat datanya aman dari tabrakan saat diakses oleh banyak thread bersamaan (thread-safe). DashMap secara internal sudah menangani keamanan thread tersebut.
 
 #### Reflection Publisher-2
+1. why we need to separate “Service” and “Repository” from a Model?
+Pemisahan ini sesuai dengan prinsip Single Responsibility Principle (SRP) dan Separation of Concerns. Model hanya fokus sebagai representasi/cetakan data, Repository fokus menangani interaksi dengan database (penyimpanan, pencarian, penghapusan data), dan Service fokus untuk logika bisnis. Hal ini membuat kode lebih modular, mudah dibaca, dan jauh lebih mudah untuk di-test secara terpisah.
+
+2. What happens if we only use the Model?
+Jika semua digabung ke dalam Model, Model akan menjadi objek yang melakukan terlalu banyak hal. Interaksi antara Program, Subscriber, dan Notification akan menjadi sangat tightly coupled (ketergantungan erat). Ini akan membuat kode menjadi sangat kompleks dan jika ada satu perubahan kecil, berisiko merusak sistem lainnya.
+Misalnya, Model Product harus menulis data ke database, sekaligus mencari data Subscriber, lalu mengirimkan notifikasi. Jika nantinya ada perubahan pada cara notifikasi dikirim, kita harus merombak ulang seluruh kode di Model Product. Kode yang tightly coupled seperti ini akan sangat sulit dimaintain, rentan memunculkan bug baru juga saat diedit.
+
+3. Postman Features
+Postman sangat membantu untuk melakukan testing pada API atau backend yang kita buat tanpa harus menjalankan frontendnya. Fitur yang paling berguna adalah Postman Collections yang bisa menyimpan dan membagikan API-API ke teman kelompok serta pengaturan Environment Variables yang memudahkan untul berpindah environment. 
 
 #### Reflection Publisher-3
 
