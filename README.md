@@ -48,15 +48,15 @@ You can install Postman via this website: https://www.postman.com/downloads/
     (You might want to use `cargo check` if you only need to verify your work without running the app.)
 
 ## Mandatory Checklists (Publisher)
--   [ ] Clone https://gitlab.com/ichlaffterlalu/bambangshop to a new repository.
+-   [x] Clone https://gitlab.com/ichlaffterlalu/bambangshop to a new repository.
 -   **STAGE 1: Implement models and repositories**
-    -   [ ] Commit: `Create Subscriber model struct.`
-    -   [ ] Commit: `Create Notification model struct.`
-    -   [ ] Commit: `Create Subscriber database and Subscriber repository struct skeleton.`
-    -   [ ] Commit: `Implement add function in Subscriber repository.`
-    -   [ ] Commit: `Implement list_all function in Subscriber repository.`
-    -   [ ] Commit: `Implement delete function in Subscriber repository.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-1" questions in this README.
+    -   [x] Commit: `Create Subscriber model struct.`
+    -   [x] Commit: `Create Notification model struct.`
+    -   [x] Commit: `Create Subscriber database and Subscriber repository struct skeleton.`
+    -   [x] Commit: `Implement add function in Subscriber repository.`
+    -   [x] Commit: `Implement list_all function in Subscriber repository.`
+    -   [x] Commit: `Implement delete function in Subscriber repository.`
+    -   [x] Write answers of your learning module's "Reflection Publisher-1" questions in this README.
 -   **STAGE 2: Implement services and controllers**
     -   [ ] Commit: `Create Notification service struct skeleton.`
     -   [ ] Commit: `Implement subscribe function in Notification service.`
@@ -77,7 +77,16 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
+1. Do we still need an interface (or trait in Rust) in this BambangShop case, or a single Model struct is enough?
+Di kasus BambangShop ini, satu struct Subscriber saja sudah cukup. Kita belum membutuhkan interface/trait karena semua subscriber saat ini memiliki atribut (URL dan nama) serta perilaku yang persis sama. Memaksakan penggunaan trait sekarang hanya akan memperumit kode yang belum dibutuhkan atau overengineering.
+
+2. Is using Vec (list) sufficient or using DashMap (map/dictionary) like we currently use is necessary for this case?
+Karena atribut `url` bertindak sebagai identifier yang unik, penggunaan DashMap sangat diperlukan. Jika menggunakan Vec, program harus melakukan pencarian satu per satu (dengan kompleksitas O(n)) yang sangat lambat untuk data besar. Sebaliknya, DashMap memungkinkan operasi pencarian dan pengecekan data secara instan (O(1)).
+
+3. Do we still need DashMap or we can implement Singleton pattern instead?
+Kita tetap membutuhkan DashMap (atau struktur data yang sinkron). Pola Singleton fungsinya hanya untuk memastikan bahwa instance database dibuat tepat satu kali. Namun, Singleton tidak otomatis membuat datanya aman dari tabrakan saat diakses oleh banyak thread bersamaan (thread-safe). DashMap secara internal sudah menangani keamanan thread tersebut.
 
 #### Reflection Publisher-2
 
 #### Reflection Publisher-3
+
