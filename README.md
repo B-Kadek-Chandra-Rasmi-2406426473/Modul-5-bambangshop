@@ -65,11 +65,11 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [x] Commit: `Implement unsubscribe function in Notification controller.`
     -   [x] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
 -   **STAGE 3: Implement notification mechanism**
-    -   [ ] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
-    -   [ ] Commit: `Implement notify function in Notification service to notify each Subscriber.`
-    -   [ ] Commit: `Implement publish function in Program service and Program controller.`
-    -   [ ] Commit: `Edit Product service methods to call notify after create/delete.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-3" questions in this README.
+    -   [x] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
+    -   [x] Commit: `Implement notify function in Notification service to notify each Subscriber.`
+    -   [x] Commit: `Implement publish function in Program service and Program controller.`
+    -   [x] Commit: `Edit Product service methods to call notify after create/delete.`
+    -   [x] Write answers of your learning module's "Reflection Publisher-3" questions in this README.
 
 ## Your Reflections
 This is the place for you to write reflections:
@@ -98,4 +98,14 @@ Misalnya, Model Product harus menulis data ke database, sekaligus mencari data S
 Postman sangat membantu untuk melakukan testing pada API atau backend yang kita buat tanpa harus menjalankan frontendnya. Fitur yang paling berguna adalah Postman Collections yang bisa menyimpan dan membagikan API-API ke teman kelompok serta pengaturan Environment Variables yang memudahkan untul berpindah environment. 
 
 #### Reflection Publisher-3
+1. In this tutorial case, which variation of Observer Pattern that we use?
+Pada tutorial ini, kita menggunakan variasi Push Model. Hal ini terlihat dari cara Publisher (BambangShop) yang secara aktif mengirimkan data lengkap (payload Notification berisi detail produk dan status) langsung ke URL masing-masing Subscriber. Subscriber hanya pasif menerima data tersebut.
 
+2. What are the advantages and disadvantages of using the other variation of Observer Pattern for this tutorial case?
+Jika skenario ini diubah menggunakan Pull Model (di mana Subscriber yang secara berkala melakukan request untuk menarik data dari Publisher):
+Kelebihan: Subscriber memiliki kontrol penuh. Mereka bisa memilih kapan waktu yang tepat untuk mengambil data, dan hanya mengambil data spesifik yang benar-benar mereka butuhkan. Sehingga mencegah terjadinya overload di sisi Subscriber jika Publisher tiba-tiba membuat sangat banyak produk dalam satu detik misalnya.
+
+Kekurangan: Sistem menjadi sangat tidak efisien karena Subscriber harus melakukan polling meskipun bisa jadi sebenarnya tidak ada perubahan data, sehingga membuang-buang resource. Selain itu, update menjadi tidak real-time (ada latency), dan menambah kerumitan logika di sisi Subscriber karena mereka harus melacak pembaruan mana yang terakhir kali mereka ambil (misalnya menggunakan timestamp).
+
+3. Explain what will happen to the program if we decide to not use multi-threading in the notification process.
+Jika proses notifikasi tidak menggunakan multi-threading (misalnya tanpa thread::spawn), pengiriman HTTP request akan berjalan secara sekuensial dan sinkron (blocking). Jadi, sistem harus memproses pengiriman notifikasi ke Subscriber A sampai tuntas, baru bisa lanjut ke Subscriber B. Jika ada satu saja URL Subscriber yang down atau sangat lambat responnya, seluruh aplikasi Publisher akan ikut tertahan. Hal ini akan menghambat proses bisnis dan membuat sistem menjadi tidak efisien saat jumlah subscriber semakin banyak.
